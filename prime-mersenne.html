@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>素数計算機|メルセンス素数</title>
+  <title>素数計算機|メルセンヌ素数</title>
   <link rel="stylesheet" href="style.css">
   
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -24,32 +24,34 @@
     <i class="fas fa-calendar calendar-icon"></i>
     <span class="date">2024年12月1日　</span>
   <i class="fas fa-sync sync-icon"></i>
-    <span class="date">2024年12月1日</span>
+    <span class="date">2026年12月27日</span>
     </div>
 </div>
 </section>
     <section>
       <h2>特徴</h2>
-      <p></p>
+      <p>2の累乗から1を引いた<a href="https://kouryou-118103.github.io/sosu/prime.html">素数</a></p>
     </section>
     <section>
-      <h2>小さい順で50個</h2>
-      <pre></pre>
+      <h2>小さい順で50個（\(2^n-1\)の\(n\)）</h2>
+      <pre>2,3,5,7,13,17,19,31,61,89,107,127,521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,19937,21701,23209,44497,86243,110503,132049,216091,756839,859433,1257787,1398269,2976221,3021377,6972593,13466917,20996011,24036583,25964951,30402457,32582657,37156667,42643801,43112609,57885161,74207281,77232917</pre>
     </section>
     <section>
       <h2>定義</h2>
-      <p></p>
+      <p>\(2^n-1\)で表せる<a href="https://kouryou-118103.github.io/sosu/prime.html">素数</a>。数がすぐに大きくなるので、上には\(n\)のほうを並べました。実際の数は3,7,31,127,8191,131071,524287,2147483647…と続きます。</p>
     </section>
     <section>
       <h2>豆知識</h2>
-      <h3>〜が〜なのはなぜ？</h3>
-      <p>〜〜〜</p>
-      <h3>今見つかっている一番大きな〜〜</h3>
-      <p>〜〜〜</p>
+      <h3>\(n\)は必ず素数</h3>
+      <p>\(n=ab\)と分けられるとき、\(2^n-1\)は\(2^a-1\)で割り切れてしまいます。だから、\(2^n-1\)が素数なら\(n\)も素数です。ただし逆は成り立たず、\(2^{11}-1=2047=23 \times 89\)は素数ではありません。</p>
+      <h3>完全数との関係</h3>
+      <p>\(2^n-1\)が素数のとき、\(2^{n-1}(2^n-1)\)は完全数(自分以外の約数を全部足すと自分になる数)になります。例えば\(n=2\)なら\(2 \times 3=6\)、\(n=3\)なら\(4 \times 7=28\)です。</p>
+      <h3>今見つかっている一番大きなメルセンヌ素数</h3>
+      <p>この記事を書いている日(2026/12/27)現在では、\(2^{136279841}-1\)です。41,024,320桁で、今見つかっている素数全体の中でも一番大きいです。</p>
     </section>
       <h2>Wikipedia</h2>
       <p>このプロジェクトは基本的にWikipediaを参考にして作っています。このページに関連のあるWikipediaを載せておきます。</p>
-      <a href="https://ja.wikipedia.org/wiki/ページ名" target="_blank">ページ名 - Wikipedia</a><br><br>
+      <a href="https://en.wikipedia.org/wiki/Mersenne_prime" target="_blank">Mersenne prime - Wikipedia（英語版）</a><br><br>
   <!-- 前の記事に戻るリンク -->
   <a href="https://kouryou-118103.github.io/sosu/prime-sexy.html">
     <i class="fas fa-chevron-left"></i> 前の記事に戻る
