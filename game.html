@@ -25,20 +25,23 @@
             <i class="fas fa-calendar calendar-icon"></i>
             <span class="date">2024年12月1日　</span>
             <i class="fas fa-sync sync-icon"></i>
-            <span class="date">2025年3月13日</span>
+            <span class="date">2026年12月27日</span>
           </div>
         </div>
         <h2>設定</h2>
-        <p>↓でゲームで出てくる最大の数を決めてください。\(2\)から\(10^{13}-1\)までの整数に対応しています。（あまり大きな数字を入力するとフリーズするので注意）数字を変えたいときは再読み込みしてください（これは改善するつもりです）。<small>恣意的に素数の確率を上げています。コンソールひらいて「sosukeisu」ってやつを1に近づけると素数が出やすくなります。</small></p>
-        <input type="number" id="maxNumberInput" placeholder="最大値" min="2" />
+        <p>↓でゲームで出てくる最大の数を決めてください。\(4\)から\(10^{13}-1\)までの整数に対応しています。数字は途中でも変えられます（スコアは最初からになります）。<small>恣意的に素数の確率を上げています。コンソールひらいて「sosukeisu」ってやつを1に近づけると素数が出やすくなります。</small></p>
+        <input type="number" id="maxNumberInput" placeholder="最大値" min="4" onkeydown="if (event.key === 'Enter') startGame()" />
+        <p><label><input type="checkbox" id="hardMode" /> むずかしいモード（2・3・5で割り切れる合成数を出さない。最大値は49以上）</label></p>
         <button id="startButton" onclick="startGame()">ゲーム開始</button>
 
         <div id="gameArea" style="display: none">
           <h2>この数は…？</h2>
-          <p id="numberDisplay"></p>
+          <p id="score"></p>
+          <p id="numberDisplay" style="font-size: 2rem; font-weight: bold"></p>
           <button onclick="checkPrime(true)">素数</button>
           <button onclick="checkPrime(false)">合成数（素数じゃない）</button>
-          <p class="result" id="resultMessage"></p>
+          <h3>前の問題の答え</h3>
+          <div class="result" id="resultMessage" aria-live="polite"></div>
         </div>
       </section>
     </main>
