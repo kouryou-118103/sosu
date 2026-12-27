@@ -1,11 +1,12 @@
 const SITE = "https://kouryou-118103.github.io/sosu/";
 const MAX_LIMIT = 9999999999999; // 10^13-1
-const SUPER_LIMIT = 10000000000; // スーパー素数の判定をする上限(10^10)。これより大きいと時間がかかる
+const SUPER_LIMIT = 10000000000; // これより大きいとスーパー素数の判定に時間がかかる(10^10)
 
 let sosukeisu = 0.5; // 素数が出る確率。コンソールで変えられる
 let numberToCheck;
 let maxNumber;
 let hardMode = false;
+let judgeBigSuper = false; // SUPER_LIMITより大きい数でもスーパー素数を判定するか
 let answered = 0;
 let correct = 0;
 let streak = 0;
@@ -40,6 +41,14 @@ function startGame() {
     alert(min + "以上、10^13-1以下の整数を入力してください。");
     return;
   }
+
+  // 大きい数はスーパー素数の判定でフリーズするかもしれないので、先に聞く
+  judgeBigSuper =
+    newMax > SUPER_LIMIT &&
+    confirm(
+      "最大値が大きいので、スーパー素数の判定でフリーズするかもしれません。判定しますか？\n\n" +
+        "OK：判定する（フリーズするかも）\nキャンセル：スーパー素数の判定なしで始める"
+    );
 
   maxNumber = newMax;
   hardMode = newHard;
@@ -107,8 +116,8 @@ function checkPrime(answer) {
       .join("");
     html += "</ul>";
   }
-  if (prime && n > SUPER_LIMIT) {
-    html += "<small>10,000,000,000より大きいので、スーパー素数かどうかは判定していません。</small>";
+  if (prime && n > SUPER_LIMIT && !judgeBigSuper) {
+    html += "<small>スーパー素数かどうかは判定していません。</small>";
   }
 
   const result = $("resultMessage");
@@ -138,7 +147,7 @@ function findKinds(n, prime) {
     [isEuler(n), "prime-euler", "オイラー素数"],
     [isForm(n, (k) => 2 ** 2 ** k + 1), "prime-fermat", "フェルマー素数"],
     [/^1+$/.test(String(n)), "prime-repunit", "レピュニット素数"],
-    [n <= SUPER_LIMIT && isPrimeNumber(countPrimes(n)), "prime-super", "スーパー素数"],
+    [(n <= SUPER_LIMIT || judgeBigSuper) && isPrimeNumber(countPrimes(n)), "prime-super", "スーパー素数"],
     [isLucas(n), "prime-lucas", "リュッカ素数"],
     [isForm(n, (k) => k * 2 ** k - 1), "prime-woodall", "ウッダル素数"],
     [isPrimeNumber(2 * n + 1), "prime-sophie", "ソフィー・ジェルマン素数"],
